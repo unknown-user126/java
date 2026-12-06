@@ -92,52 +92,71 @@ public class Menu {
 }
 
 Exp 3: Cricket League Player Leaderboard (Arrays & Sorting)
+
 import java.util.Scanner;
-class Player {
-    String teamName;
-    String playerName;
-    float battingAvg;
-    void accept(Scanner sc) {
-        System.out.print("Enter Team Name: ");
-        teamName = sc.nextLine();
+class Player
+{
+    String playername;
+    String teamname;
+    float battingaverage;
+    void accept()
+    {
+        Scanner sc = new Scanner(System.in);
         System.out.print("Enter Player Name: ");
-        playerName = sc.nextLine();
-        System.out.print("Enter Player's Batting Average: ");
-        battingAvg = sc.nextFloat();
-        sc.nextLine(); // Consume leftover newline
+        playername = sc.nextLine();
+        System.out.print("Enter Team Name: ");
+        teamname = sc.nextLine();
+        System.out.print("Enter Batting Average: ");
+        battingaverage = sc.nextFloat();
+        sc.nextLine();
     }
-    void display() {
-        System.out.printf("%-20s %-20s %10.2f%n", teamName, playerName, battingAvg);
+    void display()
+    {
+        System.out.println("Player Name: " + playername);
+        System.out.println("Team Name: " + teamname);
+        System.out.println("Batting Average: " + battingaverage);
     }
 }
-public class CricketLeague {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.print("How many player statistics to add? ");
-        int n = sc.nextInt();
-        sc.nextLine();
-        Player[] players = new Player[n];
-        for (int i = 0; i < n; i++) {
-            System.out.println("\n--- Enter Player " + (i + 1) + " ---");
-            players[i] = new Player();
-            players[i].accept(sc);
-        }
-        for (int i = 0; i < n - 1; i++) {
-            for (int j = 0; j < n - i - 1; j++) {
-                if (players[j].battingAvg < players[j + 1].battingAvg) {
-                    Player temp = players[j];
-                    players[j] = players[j + 1];
-                    players[j + 1] = temp;
+class Main
+{
+    static void sortPlayer(Player p[], int n)
+    {
+        for(int i = 0; i < n-1; i++)
+        {
+            for(int j = 0; j < n-i-1; j++)
+            {
+                if(p[j].battingaverage < p[j+1].battingaverage)
+                {
+                    Player temp = p[j];
+                    p[j] = p[j+1];
+                    p[j+1] = temp;
                 }
             }
         }
-        System.out.println("\n--- Player Statistics (Descending Order) ---");
-        System.out.printf("%-20s %-20s %10s%n", "Player Team", "Player Name", "Avg Runs");
-        System.out.printf("%-20s %-20s %10s%n", "--------------------", "--------------------", "----------");
-        for (int i = 0; i < n; i++) {
-            players[i].display();
+    }
+    static void showPlayer(Player p[], int n)
+    {
+        System.out.println("\nPlayers in Descending Order of Batting Average");
+        for(int i = 0; i < n; i++)
+        {
+            p[i].display();
+            System.out.println();
         }
-        sc.close();
+    }
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Number of Players: ");
+        int n = sc.nextInt();
+        sc.nextLine();
+        Player p[] = new Player[n];
+        for(int i = 0; i < n; i++)
+        {
+            p[i] = new Player();
+            p[i].accept();
+        }
+        sortPlayer(p, n);
+        showPlayer(p, n);
     }
 }
 
